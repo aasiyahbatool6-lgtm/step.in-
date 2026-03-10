@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Step In — Social Anxiety Support</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Ambient floating shapes (JS-generated) -->
+  <div class="ambient-bg" id="ambient-bg"></div>
+  <!-- Luminous floating particles (JS-generated) -->
+  <div class="luminous-particles" id="luminous-particles"></div>
+  <!-- Sound toggle -->
+  <button class="sound-toggle" id="sound-toggle" onclick="Sound.toggle()" data-on="1" aria-label="Toggle ambient sound">
+    <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07" class="sound-wave"/><path d="M19.07 4.93a10 10 0 010 14.14" class="sound-wave"/></svg>
+    <span class="slash"></span>
+  </button>
+
+  <!-- ========== SPLASH ========== -->
+  <div class="screen active" id="screen-splash">
+    <div class="splash-wrap">
+      <div class="splash-logo">
+        <div class="splash-icon">
+          <svg viewBox="0 0 100 120">
+            <defs>
+              <radialGradient id="pg" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#FFB6C1"/><stop offset="100%" stop-color="#E8879A"/></radialGradient>
+              <radialGradient id="hg" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#FFD6E0"/></radialGradient>
+            </defs>
+            <ellipse cx="50" cy="112" rx="18" ry="4" fill="#F0C0D0" opacity=".4"/>
+            <path d="M50 10C25 10 10 28 10 48c0 24 40 57 40 57s40-33 40-57C90 28 75 10 50 10z" fill="url(#pg)"/>
+            <ellipse cx="37" cy="37" rx="9" ry="13" fill="#fff" opacity=".25" transform="rotate(-18 37 37)"/>
+            <path d="M50 45c0-7-8-13-14-9s-6 12 14 24c20-12 20-20 14-24s-14 2-14 9z" fill="url(#hg)"/>
+            <circle cx="74" cy="17" r="2" fill="#FFD6E0" class="sparkle"/>
+            <circle cx="79" cy="11" r="1.5" fill="#FFB6C1" class="sparkle"/>
+            <circle cx="71" cy="7" r="1" fill="#FFD6E0" class="sparkle"/>
+          </svg>
+        </div>
+        <span class="splash-title">Step In</span>
+      </div>
+      <p class="splash-sub">Your gentle companion for social anxiety</p>
+      <div class="splash-btn">
+        <button class="btn-pill btn-primary-pill pulse-glow" onclick="go('screen-checkin')">Begin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== CHECK-IN ========== -->
+  <div class="screen" id="screen-checkin">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goBack('screen-splash')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="screen-body stagger">
+      <div class="card">
+        <h2 class="heading-safe">You're safe here.</h2>
+
+        <span class="tick-slider-label">How anxious do you feel?</span>
+        <div class="tick-slider-wrap">
+          <div class="tick-bubble" id="bubble-before">5</div>
+          <input type="range" min="0" max="10" value="5" class="tick-slider" id="slider-before">
+          <div class="tick-marks">
+            <span>0</span><span></span><span></span><span></span><span></span>
+            <span>5</span><span></span><span></span><span></span><span></span>
+            <span>10</span>
+          </div>
+        </div>
+
+        <span class="situation-label">What's the situation?</span>
+        <div class="sit-grid" id="sit-grid">
+          <button class="sit-btn" data-sit="class"><span class="sit-icon">📚</span>Class</button>
+          <button class="sit-btn" data-sit="call"><span class="sit-icon">📱</span>Call</button>
+          <button class="sit-btn" data-sit="meeting"><span class="sit-icon">👥</span>Meeting</button>
+          <button class="sit-btn" data-sit="social"><span class="sit-icon">🎉</span>Social</button>
+          <button class="sit-btn" data-sit="presenting"><span class="sit-icon">🎤</span>Presenting</button>
+          <button class="sit-btn" data-sit="other"><span class="sit-icon">💭</span>Other</button>
+        </div>
+
+        <button class="btn-pill btn-primary-pill" id="btn-start-calming" onclick="startCalming()" disabled>Start calming</button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== TECHNIQUE SELECTION ========== -->
+  <div class="screen" id="screen-calm">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goBack('screen-checkin')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <div class="btn-eq"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+    </div>
+    <div class="screen-body stagger">
+      <div class="card">
+        <h2 class="heading-large mb-20" style="font-size:22px">Let's calm your body first</h2>
+        <div class="tech-list" id="tech-list">
+          <!-- Dynamically populated per situation -->
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== BREATHING EXERCISE ========== -->
+  <div class="screen" id="screen-breathing">
+    <div class="screen-header">
+      <button class="btn-back" onclick="endExercise('screen-calm')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    </div>
+    <div class="exercise-wrap">
+      <h2 class="exercise-title">Breathing</h2>
+      <p class="exercise-instruction" id="breath-instr">Slow breaths to steady your heart.</p>
+      <div class="orb-container">
+        <div class="orb" id="breath-orb">
+          <div class="orb-ring"></div><div class="orb-ring"></div><div class="orb-ring"></div>
+        </div>
+        <div class="orb-ripple"></div><div class="orb-ripple"></div><div class="orb-ripple"></div>
+      </div>
+      <div class="exercise-timer" id="breath-timer">3:00</div>
+      <div class="exercise-controls">
+        <button class="btn-pause" id="breath-pause" onclick="togglePause()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="btn-end" id="breath-end" onclick="finishExercise()">End</button>
+        <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== PMR EXERCISE ========== -->
+  <div class="screen" id="screen-pmr">
+    <div class="screen-header">
+      <button class="btn-back" onclick="endExercise('screen-calm')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    </div>
+    <div class="exercise-wrap">
+      <h2 class="exercise-title">Muscle Relaxation</h2>
+      <p class="exercise-instruction" id="pmr-instr">Tense your shoulders... hold... release...</p>
+      <div class="orb-container">
+        <div class="orb" id="pmr-orb">
+          <div class="orb-ring"></div><div class="orb-ring"></div><div class="orb-ring"></div>
+        </div>
+        <div class="orb-ripple"></div><div class="orb-ripple"></div><div class="orb-ripple"></div>
+      </div>
+      <div class="exercise-timer" id="pmr-timer">5:00</div>
+      <div class="exercise-controls">
+        <button class="btn-pause" id="pmr-pause" onclick="togglePause()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="btn-end" id="pmr-end" onclick="finishExercise()">End</button>
+        <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== GUIDED IMAGERY ========== -->
+  <div class="screen" id="screen-imagery">
+    <div class="screen-header">
+      <button class="btn-back" onclick="endExercise('screen-calm')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    </div>
+    <div class="exercise-wrap">
+      <h2 class="exercise-title">Guided Imagery</h2>
+      <p class="exercise-instruction" id="img-instr">A safe place for your mind.</p>
+      <div class="orb-container">
+        <div class="orb" id="img-orb">
+          <div class="orb-ring"></div><div class="orb-ring"></div><div class="orb-ring"></div>
+          <div class="particle-layer" id="img-particles"></div>
+        </div>
+        <div class="orb-ripple"></div><div class="orb-ripple"></div><div class="orb-ripple"></div>
+      </div>
+      <div class="exercise-timer" id="img-timer">4:00</div>
+      <div class="exercise-controls">
+        <button class="btn-pause" id="img-pause" onclick="togglePause()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="btn-end" id="img-end" onclick="finishExercise()">End</button>
+        <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== VISUAL GROUNDING ========== -->
+  <div class="screen" id="screen-grounding">
+    <div class="screen-header">
+      <button class="btn-back" onclick="endExercise('screen-calm')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    </div>
+    <div class="exercise-wrap">
+      <h2 class="exercise-title">Visual Calm</h2>
+      <p class="exercise-instruction" id="gnd-instr">Gentle moving shapes to follow.</p>
+      <canvas id="grounding-canvas" width="260" height="260"></canvas>
+      <div class="exercise-timer" id="gnd-timer">3:00</div>
+      <div class="exercise-controls">
+        <button class="btn-pause" id="gnd-pause" onclick="togglePause()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="btn-end" id="gnd-end" onclick="finishExercise()">End</button>
+        <button class="btn-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== EXPOSURE ========== -->
+  <div class="screen" id="screen-exposure">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goBack('screen-calm')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body stagger">
+      <div class="card">
+        <h2 class="heading-large">One small step</h2>
+        <p class="exposure-label" id="exp-label">Today's step:</p>
+        <p class="exposure-step" id="exp-step">Stay in the situation for <strong>2 minutes</strong></p>
+
+        <div class="hprog-wrap">
+          <div class="hprog-track"><div class="hprog-fill" id="exp-bar"></div></div>
+        </div>
+
+        <p class="encouragement-text" id="exp-encourage">You don't need to be perfect.</p>
+
+        <button class="btn-pill btn-primary-pill pulse-glow" id="btn-doing-it" onclick="startExposure()">I'm doing it</button>
+        <button class="btn-ghost" onclick="go('screen-reflection')">Skip for now</button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== REFLECTION ========== -->
+  <div class="screen" id="screen-reflection">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goBack('screen-exposure')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+    </div>
+    <div class="screen-body stagger">
+      <div class="card">
+        <div class="heading-decorated">
+          <div class="heading-line"></div>
+          <span>Reflect on your experience</span>
+          <div class="heading-line"></div>
+        </div>
+
+        <div class="reflect-field">
+          <label>What did you fear would happen?</label>
+          <input type="text" class="reflect-input" id="in-feared" placeholder="e.g., Everyone would stare at me...">
+        </div>
+
+        <div class="reflect-field">
+          <label>What actually happened?</label>
+          <input type="text" class="reflect-input" id="in-actual" placeholder="e.g., No one really noticed...">
+        </div>
+
+        <div class="reflect-field mb-20">
+          <label>How is your anxiety now?</label>
+          <div class="tick-slider-wrap" style="margin-top:4px">
+            <div class="tick-bubble" id="bubble-after">5</div>
+            <input type="range" min="0" max="10" value="5" class="tick-slider" id="slider-after">
+            <div class="tick-marks">
+              <span>0</span><span></span><span></span><span></span><span></span>
+              <span>5</span><span></span><span></span><span></span><span></span>
+              <span>10</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-pill btn-primary-pill" onclick="submitReflection()">Your courage counts.</button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== COMPLETION ========== -->
+  <div class="screen" id="screen-complete">
+    <div class="confetti-layer" id="confetti-layer"></div>
+    <div class="completion-wrap">
+      <div class="hearts-burst" id="hearts-burst"></div>
+      <svg class="check-circle" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" fill="#FFE4EC" stroke="#FFB6C1" stroke-width="2.5"/>
+        <path d="M24 40l11 11 21-22" stroke="#E8879A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="checkmark-draw"/>
+      </svg>
+      <h2 style="margin-bottom:8px">Well Done!</h2>
+      <p class="completion-msg" id="comp-msg">You stepped in today. That takes courage.</p>
+
+      <div class="summary-card">
+        <div class="summary-side"><span class="summary-lbl">Before</span><span class="summary-val" id="sum-before">5</span></div>
+        <div class="summary-arrow"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="summary-side"><span class="summary-lbl">After</span><span class="summary-val" id="sum-after">3</span></div>
+      </div>
+
+      <div class="cbt-box">
+        <p><strong>CBT Insight:</strong> <span id="cbt-msg">Notice how your experience differed from your prediction.</span></p>
+      </div>
+
+      <div class="completion-btns">
+        <button class="btn-pill btn-secondary-pill" onclick="go('screen-progress')">View Progress</button>
+        <button class="btn-pill btn-primary-pill" onclick="resetApp()">Start New Session</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROGRESS ========== -->
+  <div class="screen" id="screen-progress">
+    <div class="screen-header">
+      <button class="btn-back" onclick="goBack('screen-complete')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="header-spacer"></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="screen-body stagger">
+      <div class="card">
+        <h2 class="heading-large mb-8">Your Progress</h2>
+        <p class="progress-quote">Progress isn't loud — it's quiet consistency.</p>
+
+        <div class="chart-container"><canvas id="progress-chart"></canvas></div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot before"></div>Before</div>
+          <div class="legend-item"><div class="legend-dot after"></div>After</div>
+        </div>
+
+        <div class="streak-badge">
+          <span class="streak-num" id="streak-num">0</span>
+          <span class="streak-label">Day Streak</span>
+          <div class="streak-icons" id="streak-icons"></div>
+        </div>
+
+        <button class="btn-pill btn-primary-pill" onclick="resetApp()">New Session</button>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p>This app supports anxiety management and is not a substitute for therapy.</p>
+      <p>Crisis: <a href="tel:919820466726">AASRA 91-9820466726</a> · <a href="tel:9152987821">iCALL 9152987821</a> · <a href="tel:18005990019">Kiran 1800-599-0019</a></p>
+    </div>
+  </div>
+
+  <!-- ========== SELF-TALK OVERLAY ========== -->
+  <div class="self-talk-overlay" id="self-talk-overlay">
+    <div class="self-talk-backdrop" onclick="dismissSelfTalk()"></div>
+    <div class="self-talk-card">
+      <span class="self-talk-emoji">🤍</span>
+      <p class="self-talk-text" id="self-talk-text"></p>
+      <button class="self-talk-btn" onclick="dismissSelfTalk()">I hear this</button>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
